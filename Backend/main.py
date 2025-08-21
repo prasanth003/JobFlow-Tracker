@@ -3,11 +3,15 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 from playwright.sync_api import sync_playwright
 from notion_client import Client
 from dotenv import load_dotenv
-import json
+import config
 
 load_dotenv()
-notion = Client(auth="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")
-database_id = "2383e05682fe805bb101ee06fe680cd3"
+
+notion_key = os.getenv("NOTION_KEY", config.NOTION_KEY)
+db_id = os.getenv("DB_ID", config.DB_ID)
+
+notion = Client(auth=notion_key)
+database_id = db_id
 
 def get_jobs_from_linkedin(query="Frontend Developer", location="Germany"):
     jobs = []
